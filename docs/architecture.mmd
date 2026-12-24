@@ -1,0 +1,22 @@
+flowchart TD
+    A[orders.csv] --> I[Member 1: PySpark ingestion]
+    B[customers.csv] --> I
+    C[products.csv] --> I
+    D[payments.csv] --> I
+    E[deliveries.csv] --> I
+    I --> Q[Member 2: validation and cleansing]
+    Q --> C1[Accepted order lines]
+    Q --> R1[Rejected rows and quality report]
+    C1 --> J[Member 3: master joins and reconciliation]
+    D --> J
+    E --> J
+    B --> J
+    C --> J
+    J --> X[Integrated order-line dataset]
+    J --> R2[Unmatched and missing-record reports]
+    X --> A1[Member 4: aggregations and Window functions]
+    A1 --> K[Sales, customer, product and delivery analytics]
+    X --> P[Member 5: Parquet, performance and incremental pipeline]
+    P --> F[Partitioned Parquet + checkpoint + logs]
+    K --> G[Validated final QuickCart analytics outputs]
+    F --> G
