@@ -1,0 +1,32 @@
+2026-12-24 17:53:12,295 | INFO | STAGE 1/5: distributed data ingestion
+2026-12-24 17:53:36,617 | INFO | Loaded 100,250 rows from orders
+2026-12-24 17:53:36,850 | INFO | Loaded 15,000 rows from customers
+2026-12-24 17:53:37,047 | INFO | Loaded 1,500 rows from products
+2026-12-24 17:53:37,538 | INFO | Loaded 58,568 rows from payments
+2026-12-24 17:53:37,740 | INFO | Loaded 58,081 rows from deliveries
+2026-12-24 17:53:37,741 | INFO | STAGE 2/5: data quality and cleansing
+2026-12-24 17:54:06,999 | INFO | Accepted order lines: 99,154 | Rejected order lines: 1,096
+2026-12-24 17:54:07,000 | INFO | STAGE 3/5: multi-source integration and reconciliation
+2026-12-24 17:55:02,479 | INFO | Integrated order lines: 99,154
+2026-12-24 17:55:02,481 | INFO | STAGE 4/5: business analytics and window functions
+2026-12-24 17:55:02,482 | INFO | Skipping Member 4 analytics for provisional Member 5 test
+2026-12-24 17:55:02,483 | INFO | STAGE 5/5: partitioned Parquet, performance and incremental pipeline
+2026-12-24 17:58:33,960 | INFO | Completed storage/performance outputs: parquet_validation, performance_comparison, incremental_batch_report
+2026-12-24 17:58:33,964 | INFO | PIPELINE COMPLETED SUCCESSFULLY
+2026-12-24 17:58:34,514 | INFO | Closing down clientserver connection
+2026-12-24 18:02:04,640 | INFO | STAGE 1/5: distributed data ingestion
+2026-12-24 18:02:18,923 | INFO | Loaded 100,250 rows from orders
+2026-12-24 18:02:19,046 | INFO | Loaded 15,000 rows from customers
+2026-12-24 18:02:19,163 | INFO | Loaded 1,500 rows from products
+2026-12-24 18:02:19,387 | INFO | Loaded 58,568 rows from payments
+2026-12-24 18:02:19,582 | INFO | Loaded 58,081 rows from deliveries
+2026-12-24 18:02:19,582 | INFO | STAGE 2/5: data quality and cleansing
+2026-12-24 18:02:45,635 | INFO | Accepted order lines: 99,154 | Rejected order lines: 1,096
+2026-12-24 18:02:45,637 | INFO | STAGE 3/5: multi-source integration and reconciliation
+2026-12-24 18:03:35,835 | INFO | Integrated order lines: 99,154
+2026-12-24 18:03:35,837 | INFO | STAGE 4/5: business analytics and window functions
+2026-12-24 18:03:35,838 | INFO | Skipping Member 4 analytics for provisional Member 5 test
+2026-12-24 18:03:35,839 | INFO | STAGE 5/5: partitioned Parquet, performance and incremental pipeline
+2026-12-24 18:06:39,618 | INFO | Completed storage/performance outputs: parquet_validation, performance_comparison, incremental_batch_report
+2026-12-24 18:06:39,624 | INFO | PIPELINE COMPLETED SUCCESSFULLY
+2026-12-24 18:06:40,070 | INFO | Closing down clientserver connection

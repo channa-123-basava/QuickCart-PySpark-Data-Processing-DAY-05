@@ -1,0 +1,4 @@
+dataset,source_rows,parquet_rows,row_count_matches,schema_matches,net_sales_matches,month_partitions,net_sales
+accepted_order_lines,99154,99154,true,true,true,12,4643579119.07
+integrated_order_lines,99154,99154,true,true,true,12,4643579119.07
+
