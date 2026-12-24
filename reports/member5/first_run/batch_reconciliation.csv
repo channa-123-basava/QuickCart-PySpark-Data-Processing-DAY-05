@@ -1,0 +1,4 @@
+batch_id,candidate_rows,new_rows_written,existing_rows_skipped,batch_watermark
+batch1,49583,49583,0,2025-06-30
+batch2,49571,49571,0,2025-12-31
+

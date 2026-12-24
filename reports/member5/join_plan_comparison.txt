@@ -1,0 +1,490 @@
+BASELINE (automatic broadcast disabled)
+== Physical Plan ==
+* HashAggregate (42)
++- Exchange (41)
+   +- * HashAggregate (40)
+      +- * Project (39)
+         +- * SortMergeJoin Inner (38)
+            :- * Sort (29)
+            :  +- Exchange (28)
+            :     +- * Project (27)
+            :        +- * Filter (26)
+            :           +- InMemoryTableScan (1)
+            :                 +- InMemoryRelation (2)
+            :                       +- AdaptiveSparkPlan (25)
+                                       +- == Final Plan ==
+                                          ResultQueryStage (24)
+                                          +- TableCacheQueryStage (23), Statistics(sizeInBytes=11.3 MiB, rowCount=9.92E+4)
+                                             +- InMemoryTableScan (3)
+                                                   +- InMemoryRelation (4)
+                                                         +- AdaptiveSparkPlan (22)
+                  +- == Final Plan ==
+                     ResultQueryStage (14)
+                     +- * Project (13)
+                        +- * Project (12)
+                           +- * Filter (11)
+                              +- Window (10)
+                                 +- * Sort (9)
+                                    +- ShuffleQueryStage (8), Statistics(sizeInBytes=14.3 MiB, rowCount=1.00E+5)
+                                       +- Exchange (7)
+                                          +- * Project (6)
+                                             +- Scan csv  (5)
+                  +- == Initial Plan ==
+                     Project (21)
+                     +- Project (20)
+                        +- Filter (19)
+                           +- Window (18)
+                              +- Sort (17)
+                                 +- Exchange (16)
+                                    +- Project (15)
+                                       +- Scan csv  (5)
+                                       +- == Initial Plan ==
+                                          InMemoryTableScan (3)
+                                             +- InMemoryRelation (4)
+                                                   +- AdaptiveSparkPlan (22)
+            +- == Final Plan ==
+               ResultQueryStage (14)
+               +- * Project (13)
+                  +- * Project (12)
+                     +- * Filter (11)
+                        +- Window (10)
+                           +- * Sort (9)
+                              +- ShuffleQueryStage (8), Statistics(sizeInBytes=14.3 MiB, rowCount=1.00E+5)
+                                 +- Exchange (7)
+                                    +- * Project (6)
+                                       +- Scan csv  (5)
+            +- == Initial Plan ==
+               Project (21)
+               +- Project (20)
+                  +- Filter (19)
+                     +- Window (18)
+                        +- Sort (17)
+                           +- Exchange (16)
+                              +- Project (15)
+                                 +- Scan csv  (5)
+            +- * Sort (37)
+               +- Exchange (36)
+                  +- * Filter (35)
+                     +- InMemoryTableScan (30)
+                           +- InMemoryRelation (31)
+                                 +- * Project (34)
+                                    +- * Filter (33)
+                                       +- Scan csv  (32)
+
+
+(1) InMemoryTableScan
+Output [3]: [net_sales#484, order_date#477, product_id#4]
+Arguments: [net_sales#484, order_date#477, product_id#4], [isnotnull(order_date#477), (order_date#477 > 2025-06-30), isnotnull(product_id#4)]
+
+(2) InMemoryRelation
+Arguments: [order_line_id#1, product_id#4, net_sales#484, order_date#477], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+
+(4) InMemoryRelation
+Arguments: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) Scan csv 
+Output [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+Batched: false
+Location: InMemoryFileIndex [file:/work/data/raw/orders.csv]
+ReadSchema: struct<order_id:string,order_line_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string>
+
+(6) Project [codegen id : 1]
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, cast(trim(quantity#5, None) as int) AS _quantity#470, cast(trim(unit_price#6, None) as decimal(18,2)) AS _unit_price#471, cast(trim(discount#7, None) as decimal(18,2)) AS _discount#472, cast(gettimestamp(order_date#2, yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS _order_date#473]
+Input [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+
+(7) Exchange
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: hashpartitioning(order_line_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=9951]
+
+(8) ShuffleQueryStage
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: 0
+
+(9) Sort [codegen id : 2]
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [order_line_id#1 ASC NULLS FIRST, order_line_id#1 ASC NULLS FIRST], false, 0
+
+(10) Window
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [row_number() windowspecdefinition(order_line_id#1, order_line_id#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _duplicate_rank#474], [order_line_id#1], [order_line_id#1 ASC NULLS FIRST]
+
+(11) Filter [codegen id : 3]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(order_id#0) OR (length(trim(order_id#0, None)) = 0)) THEN missing_order_id END, CASE WHEN (isnull(order_line_id#1) OR (length(trim(order_line_id#1, None)) = 0)) THEN missing_order_line_id END, CASE WHEN (isnull(customer_id#3) OR (length(trim(customer_id#3, None)) = 0)) THEN missing_customer_id END, CASE WHEN (isnull(product_id#4) OR (length(trim(product_id#4, None)) = 0)) THEN missing_product_id END, CASE WHEN ((isnotnull(order_line_id#1) AND NOT (length(trim(order_line_id#1, None)) = 0)) AND (_duplicate_rank#474 > 1)) THEN duplicate_order_line_id END, CASE WHEN isnull(_order_date#473) THEN malformed_order_date END, CASE WHEN (isnull(_quantity#470) OR (_quantity#470 <= 0)) THEN invalid_quantity END, CASE WHEN (isnull(_unit_price#471) OR (_unit_price#471 <= 0.00)) THEN invalid_unit_price END, CASE WHEN ((isnull(_discount#472) OR (_discount#472 < 0.00)) OR (cast(_discount#472 as decimal(37,4)) > (cast(_quantity#470 as decimal(18,2)) * _unit_price#471))) THEN invalid_discount END, CASE WHEN NOT upper(trim(channel#8, None)) IN (WEB,MOBILE,MARKETPLACE) THEN unexpected_channel END)) = 0)
+
+(12) Project [codegen id : 3]
+Output [11]: [order_id#0, order_line_id#1, _order_date#473 AS order_date#477, customer_id#3, product_id#4, _quantity#470 AS quantity#478, _unit_price#471 AS unit_price#479, _discount#472 AS discount_amount#480, upper(trim(channel#8, None)) AS channel#481, initcap(trim(city#9, None)) AS order_city#482, round((cast(_quantity#470 as decimal(10,0)) * _unit_price#471), 2) AS gross_amount#483]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+
+(13) Project [codegen id : 3]
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, round((gross_amount#483 - discount_amount#480), 2) AS net_sales#484, date_format(cast(order_date#477 as timestamp), yyyy-MM, Some(UTC)) AS order_month#485]
+Input [11]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483]
+
+(14) ResultQueryStage
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485]
+Arguments: 1
+
+(15) Project
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, cast(trim(quantity#5, None) as int) AS _quantity#470, cast(trim(unit_price#6, None) as decimal(18,2)) AS _unit_price#471, cast(trim(discount#7, None) as decimal(18,2)) AS _discount#472, cast(gettimestamp(order_date#2, yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS _order_date#473]
+Input [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+
+(16) Exchange
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: hashpartitioning(order_line_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=9801]
+
+(17) Sort
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [order_line_id#1 ASC NULLS FIRST, order_line_id#1 ASC NULLS FIRST], false, 0
+
+(18) Window
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [row_number() windowspecdefinition(order_line_id#1, order_line_id#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _duplicate_rank#474], [order_line_id#1], [order_line_id#1 ASC NULLS FIRST]
+
+(19) Filter
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(order_id#0) OR (length(trim(order_id#0, None)) = 0)) THEN missing_order_id END, CASE WHEN (isnull(order_line_id#1) OR (length(trim(order_line_id#1, None)) = 0)) THEN missing_order_line_id END, CASE WHEN (isnull(customer_id#3) OR (length(trim(customer_id#3, None)) = 0)) THEN missing_customer_id END, CASE WHEN (isnull(product_id#4) OR (length(trim(product_id#4, None)) = 0)) THEN missing_product_id END, CASE WHEN ((isnotnull(order_line_id#1) AND NOT (length(trim(order_line_id#1, None)) = 0)) AND (_duplicate_rank#474 > 1)) THEN duplicate_order_line_id END, CASE WHEN isnull(_order_date#473) THEN malformed_order_date END, CASE WHEN (isnull(_quantity#470) OR (_quantity#470 <= 0)) THEN invalid_quantity END, CASE WHEN (isnull(_unit_price#471) OR (_unit_price#471 <= 0.00)) THEN invalid_unit_price END, CASE WHEN ((isnull(_discount#472) OR (_discount#472 < 0.00)) OR (cast(_discount#472 as decimal(37,4)) > (cast(_quantity#470 as decimal(18,2)) * _unit_price#471))) THEN invalid_discount END, CASE WHEN NOT upper(trim(channel#8, None)) IN (WEB,MOBILE,MARKETPLACE) THEN unexpected_channel END)) = 0)
+
+(20) Project
+Output [11]: [order_id#0, order_line_id#1, _order_date#473 AS order_date#477, customer_id#3, product_id#4, _quantity#470 AS quantity#478, _unit_price#471 AS unit_price#479, _discount#472 AS discount_amount#480, upper(trim(channel#8, None)) AS channel#481, initcap(trim(city#9, None)) AS order_city#482, round((cast(_quantity#470 as decimal(10,0)) * _unit_price#471), 2) AS gross_amount#483]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+
+(21) Project
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, round((gross_amount#483 - discount_amount#480), 2) AS net_sales#484, date_format(cast(order_date#477 as timestamp), yyyy-MM, Some(UTC)) AS order_month#485]
+Input [11]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483]
+
+(22) AdaptiveSparkPlan
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485]
+Arguments: isFinalPlan=true
+
+(23) TableCacheQueryStage
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: 0
+
+(24) ResultQueryStage
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: 1
+
+(25) AdaptiveSparkPlan
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: isFinalPlan=true
+
+(26) Filter [codegen id : 1]
+Input [3]: [net_sales#484, order_date#477, product_id#4]
+Condition : ((isnotnull(order_date#477) AND (order_date#477 > 2025-06-30)) AND isnotnull(product_id#4))
+
+(27) Project [codegen id : 1]
+Output [2]: [product_id#4, net_sales#484]
+Input [3]: [net_sales#484, order_date#477, product_id#4]
+
+(28) Exchange
+Input [2]: [product_id#4, net_sales#484]
+Arguments: hashpartitioning(product_id#4, 8), ENSURE_REQUIREMENTS, [plan_id=11297]
+
+(29) Sort [codegen id : 2]
+Input [2]: [product_id#4, net_sales#484]
+Arguments: [product_id#4 ASC NULLS FIRST], false, 0
+
+(30) InMemoryTableScan
+Output [3]: [product_id#16, category#18, brand#19]
+Arguments: [product_id#16, category#18, brand#19], [isnotnull(product_id#16)]
+
+(31) InMemoryRelation
+Arguments: [product_id#16, category#18, brand#19], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(32) Scan csv 
+Output [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+Batched: false
+Location: InMemoryFileIndex [file:/work/data/raw/products.csv]
+ReadSchema: struct<product_id:string,category:string,brand:string,list_price:string,active_flag:string>
+
+(33) Filter [codegen id : 1]
+Input [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(product_id#16) OR (length(trim(product_id#16, None)) = 0)) THEN missing_product_id END, CASE WHEN (isnull(cast(trim(list_price#20, None) as decimal(18,2))) OR (cast(trim(list_price#20, None) as decimal(18,2)) <= 0.00)) THEN invalid_list_price END, CASE WHEN (isnull(category#18) OR (length(trim(category#18, None)) = 0)) THEN missing_product_category END, CASE WHEN ((isnull(active_flag#21) OR (length(trim(active_flag#21, None)) = 0)) OR NOT lower(trim(active_flag#21, None)) IN (true,false,1,0)) THEN invalid_active_flag END)) = 0)
+
+(34) Project [codegen id : 1]
+Output [3]: [product_id#16, category#18, brand#19]
+Input [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+
+(35) Filter [codegen id : 3]
+Input [3]: [product_id#16, category#18, brand#19]
+Condition : isnotnull(product_id#16)
+
+(36) Exchange
+Input [3]: [product_id#16, category#18, brand#19]
+Arguments: hashpartitioning(product_id#16, 8), ENSURE_REQUIREMENTS, [plan_id=11305]
+
+(37) Sort [codegen id : 4]
+Input [3]: [product_id#16, category#18, brand#19]
+Arguments: [product_id#16 ASC NULLS FIRST], false, 0
+
+(38) SortMergeJoin [codegen id : 5]
+Left keys [1]: [product_id#4]
+Right keys [1]: [product_id#16]
+Join type: Inner
+Join condition: None
+
+(39) Project [codegen id : 5]
+Output [3]: [net_sales#484, category#18, brand#19]
+Input [5]: [product_id#4, net_sales#484, product_id#16, category#18, brand#19]
+
+(40) HashAggregate [codegen id : 5]
+Input [3]: [net_sales#484, category#18, brand#19]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(net_sales#484), partial_count(category#18), partial_count(brand#19)]
+Aggregate Attributes [5]: [count#6716L, sum#6717, isEmpty#6718, count#6719L, count#6720L]
+Results [5]: [count#6721L, sum#6722, isEmpty#6723, count#6724L, count#6725L]
+
+(41) Exchange
+Input [5]: [count#6721L, sum#6722, isEmpty#6723, count#6724L, count#6725L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=11314]
+
+(42) HashAggregate [codegen id : 6]
+Input [5]: [count#6721L, sum#6722, isEmpty#6723, count#6724L, count#6725L]
+Keys: []
+Functions [4]: [count(1), sum(net_sales#484), count(category#18), count(brand#19)]
+Aggregate Attributes [4]: [count(1)#6607L, sum(net_sales#484)#6608, count(category#18)#6609L, count(brand#19)#6610L]
+Results [4]: [count(1)#6607L AS rows#6599L, sum(net_sales#484)#6608 AS net#6600, count(category#18)#6609L AS category_rows#6601L, count(brand#19)#6610L AS brand_rows#6602L]
+
+
+
+BROADCAST (explicit small-side hint)
+== Physical Plan ==
+* HashAggregate (39)
++- Exchange (38)
+   +- * HashAggregate (37)
+      +- * Project (36)
+         +- * BroadcastHashJoin Inner BuildRight (35)
+            :- * Project (27)
+            :  +- * Filter (26)
+            :     +- InMemoryTableScan (1)
+            :           +- InMemoryRelation (2)
+            :                 +- AdaptiveSparkPlan (25)
+                                 +- == Final Plan ==
+                                    ResultQueryStage (24)
+                                    +- TableCacheQueryStage (23), Statistics(sizeInBytes=11.3 MiB, rowCount=9.92E+4)
+                                       +- InMemoryTableScan (3)
+                                             +- InMemoryRelation (4)
+                                                   +- AdaptiveSparkPlan (22)
+                  +- == Final Plan ==
+                     ResultQueryStage (14)
+                     +- * Project (13)
+                        +- * Project (12)
+                           +- * Filter (11)
+                              +- Window (10)
+                                 +- * Sort (9)
+                                    +- ShuffleQueryStage (8), Statistics(sizeInBytes=14.3 MiB, rowCount=1.00E+5)
+                                       +- Exchange (7)
+                                          +- * Project (6)
+                                             +- Scan csv  (5)
+                  +- == Initial Plan ==
+                     Project (21)
+                     +- Project (20)
+                        +- Filter (19)
+                           +- Window (18)
+                              +- Sort (17)
+                                 +- Exchange (16)
+                                    +- Project (15)
+                                       +- Scan csv  (5)
+                                 +- == Initial Plan ==
+                                    InMemoryTableScan (3)
+                                       +- InMemoryRelation (4)
+                                             +- AdaptiveSparkPlan (22)
+            +- == Final Plan ==
+               ResultQueryStage (14)
+               +- * Project (13)
+                  +- * Project (12)
+                     +- * Filter (11)
+                        +- Window (10)
+                           +- * Sort (9)
+                              +- ShuffleQueryStage (8), Statistics(sizeInBytes=14.3 MiB, rowCount=1.00E+5)
+                                 +- Exchange (7)
+                                    +- * Project (6)
+                                       +- Scan csv  (5)
+            +- == Initial Plan ==
+               Project (21)
+               +- Project (20)
+                  +- Filter (19)
+                     +- Window (18)
+                        +- Sort (17)
+                           +- Exchange (16)
+                              +- Project (15)
+                                 +- Scan csv  (5)
+            +- BroadcastExchange (34)
+               +- * Filter (33)
+                  +- InMemoryTableScan (28)
+                        +- InMemoryRelation (29)
+                              +- * Project (32)
+                                 +- * Filter (31)
+                                    +- Scan csv  (30)
+
+
+(1) InMemoryTableScan
+Output [3]: [net_sales#484, order_date#477, product_id#4]
+Arguments: [net_sales#484, order_date#477, product_id#4], [isnotnull(order_date#477), (order_date#477 > 2025-06-30), isnotnull(product_id#4)]
+
+(2) InMemoryRelation
+Arguments: [order_line_id#1, product_id#4, net_sales#484, order_date#477], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+
+(4) InMemoryRelation
+Arguments: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) Scan csv 
+Output [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+Batched: false
+Location: InMemoryFileIndex [file:/work/data/raw/orders.csv]
+ReadSchema: struct<order_id:string,order_line_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string>
+
+(6) Project [codegen id : 1]
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, cast(trim(quantity#5, None) as int) AS _quantity#470, cast(trim(unit_price#6, None) as decimal(18,2)) AS _unit_price#471, cast(trim(discount#7, None) as decimal(18,2)) AS _discount#472, cast(gettimestamp(order_date#2, yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS _order_date#473]
+Input [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+
+(7) Exchange
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: hashpartitioning(order_line_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=9951]
+
+(8) ShuffleQueryStage
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: 0
+
+(9) Sort [codegen id : 2]
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [order_line_id#1 ASC NULLS FIRST, order_line_id#1 ASC NULLS FIRST], false, 0
+
+(10) Window
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [row_number() windowspecdefinition(order_line_id#1, order_line_id#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _duplicate_rank#474], [order_line_id#1], [order_line_id#1 ASC NULLS FIRST]
+
+(11) Filter [codegen id : 3]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(order_id#0) OR (length(trim(order_id#0, None)) = 0)) THEN missing_order_id END, CASE WHEN (isnull(order_line_id#1) OR (length(trim(order_line_id#1, None)) = 0)) THEN missing_order_line_id END, CASE WHEN (isnull(customer_id#3) OR (length(trim(customer_id#3, None)) = 0)) THEN missing_customer_id END, CASE WHEN (isnull(product_id#4) OR (length(trim(product_id#4, None)) = 0)) THEN missing_product_id END, CASE WHEN ((isnotnull(order_line_id#1) AND NOT (length(trim(order_line_id#1, None)) = 0)) AND (_duplicate_rank#474 > 1)) THEN duplicate_order_line_id END, CASE WHEN isnull(_order_date#473) THEN malformed_order_date END, CASE WHEN (isnull(_quantity#470) OR (_quantity#470 <= 0)) THEN invalid_quantity END, CASE WHEN (isnull(_unit_price#471) OR (_unit_price#471 <= 0.00)) THEN invalid_unit_price END, CASE WHEN ((isnull(_discount#472) OR (_discount#472 < 0.00)) OR (cast(_discount#472 as decimal(37,4)) > (cast(_quantity#470 as decimal(18,2)) * _unit_price#471))) THEN invalid_discount END, CASE WHEN NOT upper(trim(channel#8, None)) IN (WEB,MOBILE,MARKETPLACE) THEN unexpected_channel END)) = 0)
+
+(12) Project [codegen id : 3]
+Output [11]: [order_id#0, order_line_id#1, _order_date#473 AS order_date#477, customer_id#3, product_id#4, _quantity#470 AS quantity#478, _unit_price#471 AS unit_price#479, _discount#472 AS discount_amount#480, upper(trim(channel#8, None)) AS channel#481, initcap(trim(city#9, None)) AS order_city#482, round((cast(_quantity#470 as decimal(10,0)) * _unit_price#471), 2) AS gross_amount#483]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+
+(13) Project [codegen id : 3]
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, round((gross_amount#483 - discount_amount#480), 2) AS net_sales#484, date_format(cast(order_date#477 as timestamp), yyyy-MM, Some(UTC)) AS order_month#485]
+Input [11]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483]
+
+(14) ResultQueryStage
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485]
+Arguments: 1
+
+(15) Project
+Output [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, cast(trim(quantity#5, None) as int) AS _quantity#470, cast(trim(unit_price#6, None) as decimal(18,2)) AS _unit_price#471, cast(trim(discount#7, None) as decimal(18,2)) AS _discount#472, cast(gettimestamp(order_date#2, yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS _order_date#473]
+Input [10]: [order_id#0, order_line_id#1, order_date#2, customer_id#3, product_id#4, quantity#5, unit_price#6, discount#7, channel#8, city#9]
+
+(16) Exchange
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: hashpartitioning(order_line_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=9801]
+
+(17) Sort
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [order_line_id#1 ASC NULLS FIRST, order_line_id#1 ASC NULLS FIRST], false, 0
+
+(18) Window
+Input [10]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473]
+Arguments: [row_number() windowspecdefinition(order_line_id#1, order_line_id#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _duplicate_rank#474], [order_line_id#1], [order_line_id#1 ASC NULLS FIRST]
+
+(19) Filter
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(order_id#0) OR (length(trim(order_id#0, None)) = 0)) THEN missing_order_id END, CASE WHEN (isnull(order_line_id#1) OR (length(trim(order_line_id#1, None)) = 0)) THEN missing_order_line_id END, CASE WHEN (isnull(customer_id#3) OR (length(trim(customer_id#3, None)) = 0)) THEN missing_customer_id END, CASE WHEN (isnull(product_id#4) OR (length(trim(product_id#4, None)) = 0)) THEN missing_product_id END, CASE WHEN ((isnotnull(order_line_id#1) AND NOT (length(trim(order_line_id#1, None)) = 0)) AND (_duplicate_rank#474 > 1)) THEN duplicate_order_line_id END, CASE WHEN isnull(_order_date#473) THEN malformed_order_date END, CASE WHEN (isnull(_quantity#470) OR (_quantity#470 <= 0)) THEN invalid_quantity END, CASE WHEN (isnull(_unit_price#471) OR (_unit_price#471 <= 0.00)) THEN invalid_unit_price END, CASE WHEN ((isnull(_discount#472) OR (_discount#472 < 0.00)) OR (cast(_discount#472 as decimal(37,4)) > (cast(_quantity#470 as decimal(18,2)) * _unit_price#471))) THEN invalid_discount END, CASE WHEN NOT upper(trim(channel#8, None)) IN (WEB,MOBILE,MARKETPLACE) THEN unexpected_channel END)) = 0)
+
+(20) Project
+Output [11]: [order_id#0, order_line_id#1, _order_date#473 AS order_date#477, customer_id#3, product_id#4, _quantity#470 AS quantity#478, _unit_price#471 AS unit_price#479, _discount#472 AS discount_amount#480, upper(trim(channel#8, None)) AS channel#481, initcap(trim(city#9, None)) AS order_city#482, round((cast(_quantity#470 as decimal(10,0)) * _unit_price#471), 2) AS gross_amount#483]
+Input [11]: [order_id#0, order_line_id#1, customer_id#3, product_id#4, channel#8, city#9, _quantity#470, _unit_price#471, _discount#472, _order_date#473, _duplicate_rank#474]
+
+(21) Project
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, round((gross_amount#483 - discount_amount#480), 2) AS net_sales#484, date_format(cast(order_date#477 as timestamp), yyyy-MM, Some(UTC)) AS order_month#485]
+Input [11]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483]
+
+(22) AdaptiveSparkPlan
+Output [13]: [order_id#0, order_line_id#1, order_date#477, customer_id#3, product_id#4, quantity#478, unit_price#479, discount_amount#480, channel#481, order_city#482, gross_amount#483, net_sales#484, order_month#485]
+Arguments: isFinalPlan=true
+
+(23) TableCacheQueryStage
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: 0
+
+(24) ResultQueryStage
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: 1
+
+(25) AdaptiveSparkPlan
+Output [4]: [order_line_id#1, product_id#4, net_sales#484, order_date#477]
+Arguments: isFinalPlan=true
+
+(26) Filter [codegen id : 2]
+Input [3]: [net_sales#484, order_date#477, product_id#4]
+Condition : ((isnotnull(order_date#477) AND (order_date#477 > 2025-06-30)) AND isnotnull(product_id#4))
+
+(27) Project [codegen id : 2]
+Output [2]: [product_id#4, net_sales#484]
+Input [3]: [net_sales#484, order_date#477, product_id#4]
+
+(28) InMemoryTableScan
+Output [3]: [product_id#16, category#18, brand#19]
+Arguments: [product_id#16, category#18, brand#19], [isnotnull(product_id#16)]
+
+(29) InMemoryRelation
+Arguments: [product_id#16, category#18, brand#19], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(30) Scan csv 
+Output [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+Batched: false
+Location: InMemoryFileIndex [file:/work/data/raw/products.csv]
+ReadSchema: struct<product_id:string,category:string,brand:string,list_price:string,active_flag:string>
+
+(31) Filter [codegen id : 1]
+Input [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+Condition : (length(concat_ws(|, CASE WHEN (isnull(product_id#16) OR (length(trim(product_id#16, None)) = 0)) THEN missing_product_id END, CASE WHEN (isnull(cast(trim(list_price#20, None) as decimal(18,2))) OR (cast(trim(list_price#20, None) as decimal(18,2)) <= 0.00)) THEN invalid_list_price END, CASE WHEN (isnull(category#18) OR (length(trim(category#18, None)) = 0)) THEN missing_product_category END, CASE WHEN ((isnull(active_flag#21) OR (length(trim(active_flag#21, None)) = 0)) OR NOT lower(trim(active_flag#21, None)) IN (true,false,1,0)) THEN invalid_active_flag END)) = 0)
+
+(32) Project [codegen id : 1]
+Output [3]: [product_id#16, category#18, brand#19]
+Input [5]: [product_id#16, category#18, brand#19, list_price#20, active_flag#21]
+
+(33) Filter [codegen id : 1]
+Input [3]: [product_id#16, category#18, brand#19]
+Condition : isnotnull(product_id#16)
+
+(34) BroadcastExchange
+Input [3]: [product_id#16, category#18, brand#19]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=11393]
+
+(35) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [product_id#4]
+Right keys [1]: [product_id#16]
+Join type: Inner
+Join condition: None
+
+(36) Project [codegen id : 2]
+Output [3]: [net_sales#484, category#18, brand#19]
+Input [5]: [product_id#4, net_sales#484, product_id#16, category#18, brand#19]
+
+(37) HashAggregate [codegen id : 2]
+Input [3]: [net_sales#484, category#18, brand#19]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(net_sales#484), partial_count(category#18), partial_count(brand#19)]
+Aggregate Attributes [5]: [count#6897L, sum#6898, isEmpty#6899, count#6900L, count#6901L]
+Results [5]: [count#6902L, sum#6903, isEmpty#6904, count#6905L, count#6906L]
+
+(38) Exchange
+Input [5]: [count#6902L, sum#6903, isEmpty#6904, count#6905L, count#6906L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=11399]
+
+(39) HashAggregate [codegen id : 3]
+Input [5]: [count#6902L, sum#6903, isEmpty#6904, count#6905L, count#6906L]
+Keys: []
+Functions [4]: [count(1), sum(net_sales#484), count(category#18), count(brand#19)]
+Aggregate Attributes [4]: [count(1)#6773L, sum(net_sales#484)#6774, count(category#18)#6775L, count(brand#19)#6776L]
+Results [4]: [count(1)#6773L AS rows#6765L, sum(net_sales#484)#6774 AS net#6766, count(category#18)#6775L AS category_rows#6767L, count(brand#19)#6776L AS brand_rows#6768L]
+
+
