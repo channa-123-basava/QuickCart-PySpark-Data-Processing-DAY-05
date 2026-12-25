@@ -1,0 +1,9 @@
+flowchart TD
+    L["Order Line: quantity, unit_price, discount_amount"] --> G["gross_amount = ROUND(quantity × unit_price, 2)"]
+    G --> N["net_sales = ROUND(gross_amount - discount_amount, 2)"]
+    N --> D["Daily / Monthly / Category / Channel Summaries"]
+    N --> C["Customer Lifetime Spend • Order Count • AOV"]
+    C --> R["is_repeat_customer = (order_count > 1)"]
+    N --> P["Order-Level Payment Status & Missing Payment Impact"]
+    L2["dispatch_date, delivery_date"] --> DD["delivery_duration_days = datediff(delivery_date, dispatch_date)"]
+    DD --> DS["Valid Avg/Median Duration (≥0) vs Inverted (<0) vs Missing"]

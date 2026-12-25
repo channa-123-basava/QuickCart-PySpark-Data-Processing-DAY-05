@@ -1,0 +1,15 @@
+flowchart LR
+    INT["Integrated Orders (Parquet)\nLine-Grain Safe Dataset from Member 3"]
+    SALES["Sales Formula Verification\ngross = qty*price | net = gross - discount"]
+    AGG["GroupBy Aggregations\nDaily, Monthly, Category, Channel"]
+    WIN["Window Functions\nTop 10 Products, Top 10 Customers\nRunning Revenue, Latest Order"]
+    ORD["Order-Level Summary\nPayment Status & Exceptions\nDelivery Status & Duration"]
+    CACHE["Extension A4: Cache/Persist\n4 Reused Actions + explain() Plans"]
+    SQL["Spark SQL Cross-Validation\nsrc/spark_sql_queries.py"]
+    OUT["reports/member4/ (15 Outputs)\n+ Validation & Test Reports"]
+
+    INT --> SALES --> AGG --> OUT
+    SALES --> WIN --> OUT
+    SALES --> ORD --> OUT
+    SALES --> CACHE --> OUT
+    INT --> SQL --> OUT

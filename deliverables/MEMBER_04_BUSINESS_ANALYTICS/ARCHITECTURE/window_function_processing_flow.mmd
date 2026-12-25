@@ -1,0 +1,9 @@
+flowchart TD
+    IN["Aggregated / Order-Level Input DataFrame"] --> P1["Window.partitionBy('category')\n.orderBy(desc('net_sales'), asc('product_id'))"]
+    IN --> P2["Window.partitionBy('customer_city')\n.orderBy(desc('total_spend'), asc('customer_id'))"]
+    IN --> P3["Window.orderBy('order_date')\n.rowsBetween(UNBOUNDED PRECEDING, CURRENT ROW)"]
+    IN --> P4["Window.partitionBy('customer_id')\n.orderBy(desc('order_date'), desc('order_id'))"]
+    P1 --> O1["row_number() & rank() → filter ≤ 10\nTop 10 Products per Category"]
+    P2 --> O2["row_number() & rank() → filter ≤ 10\nTop 10 Customers per City"]
+    P3 --> O3["SUM(net_sales) OVER frame\nRunning Daily Revenue"]
+    P4 --> O4["row_number() == 1\nCustomer Latest Order"]
