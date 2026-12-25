@@ -166,3 +166,12 @@ python -m unittest tests/test_member4_analytics.py -v
 ```powershell
 python -m src.member4_analytics --integrated-path <path-to-integrated_orders_parquet>
 ```
+
+
+## Final integrated pipeline — Day 05
+
+All five team stages completed successfully on Spark 4.2.1. Verified 100,250 raw order lines, 99,154 accepted and integrated lines, 1,096 rejected lines, 12 Parquet month partitions, and INR 4,643,579,119.07 net sales. Ten DataFrame/SQL comparisons passed. An independent rerun skipped all 99,154 existing lines and wrote zero new lines.
+
+- [Full execution workflow](docs/final_integration.md)
+- [Final execution results](docs/member5_final_results.md)
+- [Machine-produced evidence](reports/final_integration/)

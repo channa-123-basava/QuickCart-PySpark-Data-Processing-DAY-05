@@ -1,0 +1,11 @@
+report,matched_rows,status
+daily_sales,365,PASS
+monthly_sales,12,PASS
+category_performance,9,PASS
+channel_performance,3,PASS
+top_10_products,80,PASS
+top_10_customers,200,PASS
+customer_lifetime_spend,14714,PASS
+daily_running_revenue,365,PASS
+payment_status_summary,5,PASS
+delivery_status_summary,8,PASS

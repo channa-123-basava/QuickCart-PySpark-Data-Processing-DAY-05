@@ -1,0 +1,24 @@
+rule_id,record_key,severity,reason,dataset_name,issue_count
+A6_DELIVERY_BEFORE_DISPATCH,DEL00000801,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00003802,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00006803,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00009804,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00012805,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00015806,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00018807,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00021808,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00024809,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00027810,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00030811,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00033812,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00036813,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00039814,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00042815,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00045816,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00048817,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00051818,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00054819,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DELIVERY_BEFORE_DISPATCH,DEL00057820,ERROR,delivery_date earlier than dispatch_date,deliveries,1
+A6_DUPLICATE_PAYMENT_REFERENCES,SUMMARY,INFO,No duplicate payment_id values found,payments,0
+A6_DELIVERY_BEFORE_DISPATCH,SUMMARY,INFO,20 delivery records have delivery_date earlier than dispatch_date,deliveries,20
+A6_HIGH_TRANSACTION_VALUE,SUMMARY,INFO,0 order lines exceed configured threshold 500000,orders,0

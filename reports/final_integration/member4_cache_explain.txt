@@ -1,0 +1,33 @@
+MEMBER 4 - A4 CACHE/PERSIST PHYSICAL EXECUTION PLAN COMPARISON
+====================================================================
+Cached rows: 99,154
+Uncached (4 actions): 1.8371s
+Cache materialization: 1.6118s
+Cached post-warm (4 actions): 1.5210s
+Cached total (incl. materialization): 3.1328s
+InMemoryTableScan in cached plan: True
+Faster total in this run: False
+Faster post-warm in this run: True
+
+--- UNCACHED PHYSICAL PLAN (category aggregation) ---
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[category#4676], functions=[sum(net_sales#4924)], output=[category#4676, net_sales#5603])
+   +- Exchange hashpartitioning(category#4676, 8), ENSURE_REQUIREMENTS, [plan_id=46671]
+      +- HashAggregate(keys=[category#4676], functions=[partial_sum(net_sales#4924)], output=[category#4676, sum#5613, isEmpty#5614])
+         +- Project [category#4676, round((round((cast(quantity#4666 as decimal(10,0)) * unit_price#4667), 2) - discount_amount#4680), 2) AS net_sales#4924]
+            +- Filter isnotnull(order_date#4664)
+               +- FileScan parquet [order_date#4664,quantity#4666,unit_price#4667,category#4676,discount_amount#4680] Batched: true, DataFilters: [isnotnull(order_date#4664)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/results/data/integrated/integrated_orders_parquet], PartitionFilters: [], PushedFilters: [IsNotNull(order_date)], ReadSchema: struct<order_date:date,quantity:int,unit_price:decimal(18,2),category:string,discount_amount:deci...
+
+
+--- CACHED PHYSICAL PLAN (category aggregation) ---
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[category#4676], functions=[sum(net_sales#4924)], output=[category#4676, net_sales#5857])
+   +- Exchange hashpartitioning(category#4676, 8), ENSURE_REQUIREMENTS, [plan_id=46961]
+      +- HashAggregate(keys=[category#4676], functions=[partial_sum(net_sales#4924)], output=[category#4676, sum#5957, isEmpty#5958])
+         +- InMemoryTableScan [category#4676, net_sales#4924]
+               +- InMemoryRelation [order_date#4664, order_month#4699, category#4676, channel#4669, net_sales#4924, quantity#4666], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     +- *(1) Project [order_date#4664, order_month#4699, category#4676, channel#4669, round((round((cast(quantity#4666 as decimal(10,0)) * unit_price#4667), 2) - discount_amount#4680), 2) AS net_sales#4924, quantity#4666]
+                        +- *(1) Filter isnotnull(order_date#4664)
+                           +- *(1) ColumnarToRow
+                              +- FileScan parquet [order_date#4664,quantity#4666,unit_price#4667,channel#4669,category#4676,discount_amount#4680,order_month#4699] Batched: true, DataFilters: [isnotnull(order_date#4664)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/results/data/integrated/integrated_orders_parquet], PartitionFilters: [], PushedFilters: [IsNotNull(order_date)], ReadSchema: struct<order_date:date,quantity:int,unit_price:decimal(18,2),channel:string,category:string,disco...
+

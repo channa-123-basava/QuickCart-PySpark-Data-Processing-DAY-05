@@ -1,0 +1,260 @@
+BASELINE (automatic broadcast disabled)
+== Physical Plan ==
+* HashAggregate (25)
++- Exchange (24)
+   +- * HashAggregate (23)
+      +- * Project (22)
+         +- * SortMergeJoin Inner (21)
+            :- * Sort (13)
+            :  +- Exchange (12)
+            :     +- * Project (11)
+            :        +- * Filter (10)
+            :           +- InMemoryTableScan (1)
+            :                 +- InMemoryRelation (2)
+            :                       +- InMemoryTableScan (3)
+            :                             +- InMemoryRelation (4)
+            :                                   +- * Project (9)
+            :                                      +- * Project (8)
+            :                                         +- * Project (7)
+            :                                            +- * ColumnarToRow (6)
+            :                                               +- Scan parquet  (5)
+            +- * Sort (20)
+               +- Exchange (19)
+                  +- * Filter (18)
+                     +- InMemoryTableScan (14)
+                           +- InMemoryRelation (15)
+                                 +- * ColumnarToRow (17)
+                                    +- Scan parquet  (16)
+
+
+(1) InMemoryTableScan
+Output [3]: [net_sales#4603, order_date#4596, product_id#4518]
+Arguments: [net_sales#4603, order_date#4596, product_id#4518], [isnotnull(order_date#4596), (order_date#4596 > 2025-06-30), isnotnull(product_id#4518)]
+
+(2) InMemoryRelation
+Arguments: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [4]: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596]
+Arguments: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596]
+
+(4) InMemoryRelation
+Arguments: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602, net_sales#4603], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) Scan parquet 
+Output [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+Batched: true
+Location: InMemoryFileIndex [file:/results/data/cleaned/clean_orders]
+ReadSchema: struct<order_id:string,order_line_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string>
+
+(6) ColumnarToRow [codegen id : 1]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+
+(7) Project [codegen id : 1]
+Output [10]: [order_id#4514, order_line_id#4515, cast(gettimestamp(trim(order_date#4516, None), yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS order_date#4596, customer_id#4517, product_id#4518, try_cast(trim(quantity#4519, None) as int) AS quantity#4597, try_cast(trim(unit_price#4520, None) as decimal(18,2)) AS unit_price#4598, try_cast(trim(discount#4521, None) as decimal(18,2)) AS discount#4599, channel#4522, city#4523]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+
+(8) Project [codegen id : 1]
+Output [13]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, date_format(cast(order_date#4596 as timestamp), yyyy-MM, Some(UTC)) AS order_month#4600, (cast(quantity#4597 as decimal(10,0)) * unit_price#4598) AS gross_amount#4601, discount#4599 AS discount_amount#4602]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523]
+
+(9) Project [codegen id : 1]
+Output [14]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602, (gross_amount#4601 - discount_amount#4602) AS net_sales#4603]
+Input [13]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602]
+
+(10) Filter [codegen id : 1]
+Input [3]: [net_sales#4603, order_date#4596, product_id#4518]
+Condition : ((isnotnull(order_date#4596) AND (order_date#4596 > 2025-06-30)) AND isnotnull(product_id#4518))
+
+(11) Project [codegen id : 1]
+Output [2]: [product_id#4518, net_sales#4603]
+Input [3]: [net_sales#4603, order_date#4596, product_id#4518]
+
+(12) Exchange
+Input [2]: [product_id#4518, net_sales#4603]
+Arguments: hashpartitioning(product_id#4518, 8), ENSURE_REQUIREMENTS, [plan_id=93198]
+
+(13) Sort [codegen id : 2]
+Input [2]: [product_id#4518, net_sales#4603]
+Arguments: [product_id#4518 ASC NULLS FIRST], false, 0
+
+(14) InMemoryTableScan
+Output [3]: [product_id#4530, category#4532, brand#4533]
+Arguments: [product_id#4530, category#4532, brand#4533], [isnotnull(product_id#4530)]
+
+(15) InMemoryRelation
+Arguments: [product_id#4530, category#4532, brand#4533], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(16) Scan parquet 
+Output [3]: [product_id#4530, category#4532, brand#4533]
+Batched: true
+Location: InMemoryFileIndex [file:/results/data/cleaned/clean_products]
+ReadSchema: struct<product_id:string,category:string,brand:string>
+
+(17) ColumnarToRow [codegen id : 1]
+Input [3]: [product_id#4530, category#4532, brand#4533]
+
+(18) Filter [codegen id : 3]
+Input [3]: [product_id#4530, category#4532, brand#4533]
+Condition : isnotnull(product_id#4530)
+
+(19) Exchange
+Input [3]: [product_id#4530, category#4532, brand#4533]
+Arguments: hashpartitioning(product_id#4530, 8), ENSURE_REQUIREMENTS, [plan_id=93206]
+
+(20) Sort [codegen id : 4]
+Input [3]: [product_id#4530, category#4532, brand#4533]
+Arguments: [product_id#4530 ASC NULLS FIRST], false, 0
+
+(21) SortMergeJoin [codegen id : 5]
+Left keys [1]: [product_id#4518]
+Right keys [1]: [product_id#4530]
+Join type: Inner
+Join condition: None
+
+(22) Project [codegen id : 5]
+Output [3]: [net_sales#4603, category#4532, brand#4533]
+Input [5]: [product_id#4518, net_sales#4603, product_id#4530, category#4532, brand#4533]
+
+(23) HashAggregate [codegen id : 5]
+Input [3]: [net_sales#4603, category#4532, brand#4533]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(net_sales#4603), partial_count(category#4532), partial_count(brand#4533)]
+Aggregate Attributes [5]: [count#21805L, sum#21806, isEmpty#21807, count#21808L, count#21809L]
+Results [5]: [count#21810L, sum#21811, isEmpty#21812, count#21813L, count#21814L]
+
+(24) Exchange
+Input [5]: [count#21810L, sum#21811, isEmpty#21812, count#21813L, count#21814L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=93215]
+
+(25) HashAggregate [codegen id : 6]
+Input [5]: [count#21810L, sum#21811, isEmpty#21812, count#21813L, count#21814L]
+Keys: []
+Functions [4]: [count(1), sum(net_sales#4603), count(category#4532), count(brand#4533)]
+Aggregate Attributes [4]: [count(1)#21696L, sum(net_sales#4603)#21697, count(category#4532)#21698L, count(brand#4533)#21699L]
+Results [4]: [count(1)#21696L AS rows#21688L, sum(net_sales#4603)#21697 AS net#21689, count(category#4532)#21698L AS category_rows#21690L, count(brand#4533)#21699L AS brand_rows#21691L]
+
+
+
+BROADCAST (explicit small-side hint)
+== Physical Plan ==
+* HashAggregate (22)
++- Exchange (21)
+   +- * HashAggregate (20)
+      +- * Project (19)
+         +- * BroadcastHashJoin Inner BuildRight (18)
+            :- * Project (11)
+            :  +- * Filter (10)
+            :     +- InMemoryTableScan (1)
+            :           +- InMemoryRelation (2)
+            :                 +- InMemoryTableScan (3)
+            :                       +- InMemoryRelation (4)
+            :                             +- * Project (9)
+            :                                +- * Project (8)
+            :                                   +- * Project (7)
+            :                                      +- * ColumnarToRow (6)
+            :                                         +- Scan parquet  (5)
+            +- BroadcastExchange (17)
+               +- * Filter (16)
+                  +- InMemoryTableScan (12)
+                        +- InMemoryRelation (13)
+                              +- * ColumnarToRow (15)
+                                 +- Scan parquet  (14)
+
+
+(1) InMemoryTableScan
+Output [3]: [net_sales#4603, order_date#4596, product_id#4518]
+Arguments: [net_sales#4603, order_date#4596, product_id#4518], [isnotnull(order_date#4596), (order_date#4596 > 2025-06-30), isnotnull(product_id#4518)]
+
+(2) InMemoryRelation
+Arguments: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [4]: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596]
+Arguments: [order_line_id#4515, product_id#4518, net_sales#4603, order_date#4596]
+
+(4) InMemoryRelation
+Arguments: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602, net_sales#4603], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) Scan parquet 
+Output [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+Batched: true
+Location: InMemoryFileIndex [file:/results/data/cleaned/clean_orders]
+ReadSchema: struct<order_id:string,order_line_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string>
+
+(6) ColumnarToRow [codegen id : 1]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+
+(7) Project [codegen id : 1]
+Output [10]: [order_id#4514, order_line_id#4515, cast(gettimestamp(trim(order_date#4516, None), yyyy-MM-dd, TimestampType, try_to_date, Some(UTC), false) as date) AS order_date#4596, customer_id#4517, product_id#4518, try_cast(trim(quantity#4519, None) as int) AS quantity#4597, try_cast(trim(unit_price#4520, None) as decimal(18,2)) AS unit_price#4598, try_cast(trim(discount#4521, None) as decimal(18,2)) AS discount#4599, channel#4522, city#4523]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4516, customer_id#4517, product_id#4518, quantity#4519, unit_price#4520, discount#4521, channel#4522, city#4523]
+
+(8) Project [codegen id : 1]
+Output [13]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, date_format(cast(order_date#4596 as timestamp), yyyy-MM, Some(UTC)) AS order_month#4600, (cast(quantity#4597 as decimal(10,0)) * unit_price#4598) AS gross_amount#4601, discount#4599 AS discount_amount#4602]
+Input [10]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523]
+
+(9) Project [codegen id : 1]
+Output [14]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602, (gross_amount#4601 - discount_amount#4602) AS net_sales#4603]
+Input [13]: [order_id#4514, order_line_id#4515, order_date#4596, customer_id#4517, product_id#4518, quantity#4597, unit_price#4598, discount#4599, channel#4522, city#4523, order_month#4600, gross_amount#4601, discount_amount#4602]
+
+(10) Filter [codegen id : 2]
+Input [3]: [net_sales#4603, order_date#4596, product_id#4518]
+Condition : ((isnotnull(order_date#4596) AND (order_date#4596 > 2025-06-30)) AND isnotnull(product_id#4518))
+
+(11) Project [codegen id : 2]
+Output [2]: [product_id#4518, net_sales#4603]
+Input [3]: [net_sales#4603, order_date#4596, product_id#4518]
+
+(12) InMemoryTableScan
+Output [3]: [product_id#4530, category#4532, brand#4533]
+Arguments: [product_id#4530, category#4532, brand#4533], [isnotnull(product_id#4530)]
+
+(13) InMemoryRelation
+Arguments: [product_id#4530, category#4532, brand#4533], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(14) Scan parquet 
+Output [3]: [product_id#4530, category#4532, brand#4533]
+Batched: true
+Location: InMemoryFileIndex [file:/results/data/cleaned/clean_products]
+ReadSchema: struct<product_id:string,category:string,brand:string>
+
+(15) ColumnarToRow [codegen id : 1]
+Input [3]: [product_id#4530, category#4532, brand#4533]
+
+(16) Filter [codegen id : 1]
+Input [3]: [product_id#4530, category#4532, brand#4533]
+Condition : isnotnull(product_id#4530)
+
+(17) BroadcastExchange
+Input [3]: [product_id#4530, category#4532, brand#4533]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=93294]
+
+(18) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [product_id#4518]
+Right keys [1]: [product_id#4530]
+Join type: Inner
+Join condition: None
+
+(19) Project [codegen id : 2]
+Output [3]: [net_sales#4603, category#4532, brand#4533]
+Input [5]: [product_id#4518, net_sales#4603, product_id#4530, category#4532, brand#4533]
+
+(20) HashAggregate [codegen id : 2]
+Input [3]: [net_sales#4603, category#4532, brand#4533]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(net_sales#4603), partial_count(category#4532), partial_count(brand#4533)]
+Aggregate Attributes [5]: [count#21986L, sum#21987, isEmpty#21988, count#21989L, count#21990L]
+Results [5]: [count#21991L, sum#21992, isEmpty#21993, count#21994L, count#21995L]
+
+(21) Exchange
+Input [5]: [count#21991L, sum#21992, isEmpty#21993, count#21994L, count#21995L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=93300]
+
+(22) HashAggregate [codegen id : 3]
+Input [5]: [count#21991L, sum#21992, isEmpty#21993, count#21994L, count#21995L]
+Keys: []
+Functions [4]: [count(1), sum(net_sales#4603), count(category#4532), count(brand#4533)]
+Aggregate Attributes [4]: [count(1)#21862L, sum(net_sales#4603)#21863, count(category#4532)#21864L, count(brand#4533)#21865L]
+Results [4]: [count(1)#21862L AS rows#21854L, sum(net_sales#4603)#21863 AS net#21855, count(category#4532)#21864L AS category_rows#21856L, count(brand#4533)#21865L AS brand_rows#21857L]
+
+

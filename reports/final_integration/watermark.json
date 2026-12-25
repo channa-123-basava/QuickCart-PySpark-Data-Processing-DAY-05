@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cutoff": "2025-06-30",
+  "last_successful_order_date": "2025-12-31",
+  "batches": [
+    {
+      "batch_id": "batch1",
+      "rows": 49583,
+      "max_order_date": "2025-06-30"
+    },
+    {
+      "batch_id": "batch2",
+      "rows": 49571,
+      "max_order_date": "2025-12-31"
+    }
+  ]
+}
