@@ -1,0 +1,2 @@
+total_accepted_orders,orders_missing_payment,orders_with_multiple_payments,orders_with_single_payment,net_sales_missing_payment
+59820,3517,1941,54362,272641860.64

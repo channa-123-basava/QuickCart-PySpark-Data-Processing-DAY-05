@@ -1,0 +1,7 @@
+flowchart LR
+    DF["Reusable Projected DataFrame\norder_date, order_month, category, channel, net_sales, quantity"]
+    DF --> U["Path A: Uncached\n4 Reused Aggregations\nRe-reads & recomputes 4x"]
+    DF --> C["Path B: cache()\n1. count() materializes memory\n2. 4 Actions via InMemoryTableScan\n3. unpersist() frees RAM"]
+    U --> CMP["Compare Measured Runtime\n+ Physical explain() Plans\n+ Result Equality Check"]
+    C --> CMP
+    CMP --> REP["reports/member4/cache_comparison/\n& cache_explain_plans.txt"]

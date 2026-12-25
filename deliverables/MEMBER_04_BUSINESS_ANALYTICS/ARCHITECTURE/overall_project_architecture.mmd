@@ -1,0 +1,40 @@
+flowchart TD
+    RAW["Raw CSV Datasets (5 Files)\norders.csv • customers.csv • products.csv • payments.csv • deliveries.csv"]
+    M1A["Distributed Ingestion (SparkSession, Explicit String Schemas)"]
+    M1B["Schema Inspection, Corrupt-Record Scan & Data Profiling"]
+    M2A["Data Quality & Cleansing (Keys, Dedup, Dates, Numerics, Categories)"]
+    M2B["Accepted Clean DataFrames & Quarantined Rejected Datasets (T06)"]
+    M3["Multi-Source Integration & Reconciliation\nBroadcast Masters • Pre-Aggregated Order-Grain Events (T03)"]
+    M4A["Business Transformations\ngross_amount • discount_amount • net_sales • KPIs"]
+    M4B["Window Functions & Rankings\nTop 10 Products/Category • Top 10 Customers/City • Running Revenue"]
+    M4C["Spark SQL Cross-Validation & A4 Cache/Persist Benchmark"]
+    M5A["Curated Parquet Storage (Partitioned by order_month)"]
+    M5B["Performance Optimisation (T05 Broadcast vs SortMerge Join)"]
+    M5C["Incremental Watermark Pipeline & Safe Rerun (A2 / T08)"]
+    OUT["Final Validated QuickCart Business Outputs\nReports • Parquet • Logs • Tests • Evidence Package"]
+
+    RAW --> M1A --> M1B --> M2A --> M2B --> M3
+    M3 --> M4A --> M4B --> M4C --> OUT
+    M3 --> M5A --> M5B --> M5C --> OUT
+
+    subgraph Member 1 [Member 1: Ingestion]
+      M1A
+      M1B
+    end
+    subgraph Member 2 [Member 2: Data Quality]
+      M2A
+      M2B
+    end
+    subgraph Member 3 [Member 3: Integration]
+      M3
+    end
+    subgraph Member 4 [Member 4: Analytics & SQL - MY ROLE]
+      M4A
+      M4B
+      M4C
+    end
+    subgraph Member 5 [Member 5: Storage & Perf]
+      M5A
+      M5B
+      M5C
+    end

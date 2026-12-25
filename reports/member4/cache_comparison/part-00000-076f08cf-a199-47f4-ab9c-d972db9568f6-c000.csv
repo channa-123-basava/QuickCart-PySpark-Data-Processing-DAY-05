@@ -1,0 +1,9 @@
+execution_mode,runtime_seconds,observation
+uncached_4_actions,28.1593,"4 aggregations evaluated without cache on 99,154 rows"
+cached_materialization_only,4.3446,Initial count() action to populate memory cache
+cached_4_actions_after_warm,3.0239,Same 4 aggregations served from InMemoryTableScan
+cached_total_incl_materialization,7.3685,Materialization + 4 reused aggregations combined
+results_match,,True
+plan_uses_in_memory_table_scan,,True
+cache_faster_total_in_this_run,,True
+cache_faster_after_warm_in_this_run,,True
