@@ -1,0 +1,4 @@
+approach,median_runtime_seconds,joined_rows,net_sales,repetitions,sample_seconds
+baseline,0.6171,49548,2316187575.76,3,0.7582;0.6171;0.5587
+broadcast,0.4605,49548,2316187575.76,3,0.5496;0.4279;0.4605
+

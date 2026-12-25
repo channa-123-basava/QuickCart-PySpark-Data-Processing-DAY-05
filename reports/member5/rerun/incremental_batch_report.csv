@@ -1,0 +1,9 @@
+metric,value
+batch1_rows,49583
+batch2_rows,49571
+rows_written_this_run,0
+rows_skipped_this_run,99154
+rerun_rows_added,0
+final_rows_after_rerun,99154
+last_successful_order_date,2025-12-31
+

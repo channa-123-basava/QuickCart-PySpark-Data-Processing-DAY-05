@@ -1,0 +1,1 @@
+These five visual summaries are reconstructed from console results supplied by Nimmanapalli Ukesh Reddy on 24 December 2026. They are not actual screen captures. Run status: provisional Member 5 test with shared starter code; Member 4 analytics skipped. Original console logs and CSV reports remain the primary evidence.

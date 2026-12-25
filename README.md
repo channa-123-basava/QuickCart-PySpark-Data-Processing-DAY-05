@@ -1,9 +1,5 @@
 # QuickCart – Day 05 PySpark Hackathon | Member 4 (Business Analytics & Window Functions)
 
-**Branch:** `day05/siddiq`  
-**Responsibility:** **Member 4 – Business Metrics, Window Functions, Spark SQL & Advanced Extension A4 (Cache/Persist)**  
-
-This branch contains **only Member 4's work** — clean, self-contained PySpark analytics code, Spark SQL cross-validation queries, unit tests, verified CSV outputs, architecture diagrams, reports, and 20 real execution screenshots.
 
 ---
 
