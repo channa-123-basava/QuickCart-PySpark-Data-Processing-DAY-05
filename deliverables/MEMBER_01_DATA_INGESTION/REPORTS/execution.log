@@ -1,0 +1,33 @@
+INPUT PASS orders.csv: 100,250 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS customers.csv: 15,000 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS products.csv: 1,500 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS payments.csv: 58,568 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS deliveries.csv: 58,081 rows; SHA-256 matches after CRLF/LF normalization
+DATE COMPATIBILITY: try_to_timestamp + cast(date)
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 11:49:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 11:49:55 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 06:8d:6d:6b:f8:cc:e1:6f
+INFO src.spark_session: SparkSession ready: app=QuickCart_Member1, master=local[2], version=4.0.1
+SPARK SESSION: version=4.0.1; master=local[2]
+PROFILING orders ...
+[Stage 18:=============================>                            (1 + 1) / 2]                                                                                orders: 100,250 rows, 10 columns; exact duplicate rows=250
+PROFILING customers ...
+customers: 15,000 rows, 6 columns; exact duplicate rows=0
+PROFILING products ...
+[Stage 83:>                                                         (0 + 1) / 1]                                                                                products: 1,500 rows, 6 columns; exact duplicate rows=0
+PROFILING payments ...
+payments: 58,568 rows, 6 columns; exact duplicate rows=0
+PROFILING deliveries ...
+deliveries: 58,081 rows, 6 columns; exact duplicate rows=0
+INPUT PASS orders.csv: 100,250 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS customers.csv: 15,000 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS products.csv: 1,500 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS payments.csv: 58,568 rows; SHA-256 matches after CRLF/LF normalization
+INPUT PASS deliveries.csv: 58,081 rows; SHA-256 matches after CRLF/LF normalization
+TOTAL SOURCE ROWS: 233,399
+VALIDATION: 47/47 checks passed
+MEMBER 1 INGESTION AND PROFILING PASSED; RAW FILES UNCHANGED.
+INFO py4j.clientserver: Closing down clientserver connection

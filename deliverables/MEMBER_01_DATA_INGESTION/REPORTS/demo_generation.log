@@ -1,0 +1,7 @@
+{
+  "customers.csv": 15000,
+  "products.csv": 1500,
+  "orders.csv": 100001,
+  "payments.csv": 49485,
+  "deliveries.csv": 49515
+}

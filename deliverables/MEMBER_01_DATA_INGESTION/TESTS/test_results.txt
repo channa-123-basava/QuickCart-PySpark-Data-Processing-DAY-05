@@ -1,0 +1,21 @@
+test_protect_shared_raw (__main__.GeneratorTests.test_protect_shared_raw) ... ok
+test_reproducible_demo (__main__.GeneratorTests.test_reproducible_demo) ... ok
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 11:50:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 11:50:38 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 81:7c:13:25:6e:ce:db:ab
+test_duplicate_keys (__main__.SparkTests.test_duplicate_keys) ... [Stage 0:>                                                          (0 + 2) / 2]                                                                                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 50512), raddr=('127.0.0.1', 35713)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_safe_date (__main__.SparkTests.test_safe_date) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 42212), raddr=('127.0.0.1', 36403)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.273s
+
+OK
