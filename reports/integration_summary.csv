@@ -1,0 +1,12 @@
+description,distinct_order_line_key_count,duplicate_order_line_key_count,input_rows,metric_name,net_sales_total,output_rows
+Unaggregated payment events joined to order lines.,99154,3197,99154,t03_problematic_payment_join,4795403254.20,102351
+Unaggregated delivery events joined to order lines.,99154,940,99154,t03_problematic_delivery_join,4686612510.62,100094
+One payment summary and one delivery summary per order.,99154,0,99154,t03_corrected_summary_join,4643579119.07,99154
+Order lines with no customer master record.,235,0,99154,unmatched_customer_order_lines,"",235
+Order lines with no product master record.,49,0,99154,unmatched_product_order_lines,"",49
+Orders with no payment event.,3572,0,99154,missing_payment_orders,"",3572
+Payment records with no matching order.,324,0,99154,unmatched_payment_records,"",324
+Orders with more than one legitimate payment event.,1942,0,99154,multiple_payment_orders,"",1942
+Orders with no delivery event.,2645,0,99154,missing_delivery_orders,"",2645
+Delivery records with no matching order.,295,0,99154,unmatched_delivery_records,"",295
+Orders with more than one legitimate delivery event.,568,0,99154,multiple_delivery_orders,"",568
