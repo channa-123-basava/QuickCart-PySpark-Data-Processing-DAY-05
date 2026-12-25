@@ -1,0 +1,13 @@
+actual_value,check_name,difference,expected_value,reason,source_value,status
+100250,source_order_rows,0,100250,Original source order-line row count.,100250,PASS
+100250,accepted_plus_rejected,0,100250,Accepted and rejected rows must reconcile to source.,100250,PASS
+99154,integrated_order_lines,0,99154,Integrated output must preserve the clean order-line grain.,99154,PASS
+99154,customer_join_grain,0,99154,Customer left join must not multiply order lines.,99154,PASS
+99154,product_join_grain,0,99154,Product left join must not multiply order lines.,99154,PASS
+4643579119.07,net_sales_total,0.00,4643579119.07,Net sales must remain unchanged by integration.,4643579119.07,PASS
+235,unmatched_customer_order_lines,235,0,Count of order lines without customer master records.,0,INFO
+49,unmatched_product_order_lines,49,0,Count of order lines without product master records.,0,INFO
+3572,missing_payment_orders,3572,0,Count of orders without payment records.,0,INFO
+2645,missing_delivery_orders,2645,0,Count of orders without delivery records.,0,INFO
+324,unmatched_payment_records,324,0,Count of payment records without matching orders.,0,INFO
+295,unmatched_delivery_records,295,0,Count of delivery records without matching orders.,0,INFO
