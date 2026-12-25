@@ -1,0 +1,2 @@
+orders_with_valid_delivery_duration,average_delivery_days,minimum_delivery_days,maximum_delivery_days,median_delivery_days,orders_with_negative_inverted_duration,orders_with_null_delivery_duration
+57175,5.0,1,10,5,19,2626

@@ -1,0 +1,15 @@
+validation,result
+accepted_order_lines,99154
+rejected_order_lines,1096
+integrated_order_lines,99154
+accepted_net_sales_before_integration,4643579119.07
+integrated_net_sales_after_integration,4643579119.07
+net_sales_difference,0.0
+sql_formula_mismatch_rows,0
+duplicate_order_line_keys_count,250
+unmatched_customer_keys_count,37
+unmatched_product_keys_count,1
+multiple_payment_orders_count,1947
+multiple_delivery_orders_count,569
+orders_missing_payments_count,3517
+orders_missing_deliveries_count,2602

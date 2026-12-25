@@ -1,0 +1,9 @@
+delivery_statuses,order_count,average_valid_delivery_days,average_all_delivery_days,maximum_delivery_days
+DELIVERED,44679,5.0,4.97,10
+IN_TRANSIT,7324,4.98,4.89,9
+CANCELLED,2828,5.01,4.89,9
+MISSING,2602,,,
+RETURNED,2268,4.93,4.56,9
+"DELIVERED,IN_TRANSIT",69,5.84,5.84,10
+"CANCELLED,DELIVERED",31,5.97,5.97,10
+"DELIVERED,RETURNED",19,4.68,4.68,10
