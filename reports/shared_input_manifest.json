@@ -1,0 +1,100 @@
+{
+  "dataset_name": "QuickCart Day 05 PySpark Hackathon Shared Dataset",
+  "seed": 20261224,
+  "base_order_lines_before_injected_duplicates": 100000,
+  "order_rows_including_injected_duplicates": 100250,
+  "distinct_order_line_ids_expected_before_missing_key_exclusion": 100000,
+  "orders_count": 60000,
+  "customer_count": 15000,
+  "product_count": 1500,
+  "city_skew_note": "Bengaluru is intentionally assigned to approximately 42% of customer/order records for skew analysis.",
+  "injected_cases": [
+    "Exact duplicate order-line rows (250 rows)",
+    "Missing and unmatched customer/product keys",
+    "Missing order and order-line keys",
+    "Invalid quantity, unit_price and discount values",
+    "Malformed order/payment/delivery dates",
+    "Unexpected sales channel category",
+    "Invalid customer emails and registration dates",
+    "Missing and unmatched payments/deliveries",
+    "Multiple payment records and multiple delivery scans per order",
+    "Payment and delivery malformed numeric/date values",
+    "High-frequency Bengaluru key for data-skew discussion"
+  ],
+  "files": {
+    "orders.csv": {
+      "data_rows": 100250,
+      "bytes": 8110154,
+      "sha256": "fd5427ed305f67fe5835cc8d5ee51c340715e39a7489cdb54923c67cd0b95499",
+      "lf_sha256": "8cf0f3b4437bc28bff934c70e3cf3ad3d35c0eb07b75e826a67024ba483e8de9",
+      "header": [
+        "order_id",
+        "order_line_id",
+        "order_date",
+        "customer_id",
+        "product_id",
+        "quantity",
+        "unit_price",
+        "discount",
+        "channel",
+        "city"
+      ]
+    },
+    "customers.csv": {
+      "data_rows": 15000,
+      "bytes": 1192518,
+      "sha256": "dbe39de471bee3cd71a353df4fb4d1fd09621bc3588d7bf30e5382fa790001cc",
+      "lf_sha256": "a564481b2c4aa5c60c693c401b340c16f02ad32e20c996502fa3b1d3c6f7fb3e",
+      "header": [
+        "customer_id",
+        "customer_name",
+        "email",
+        "city",
+        "customer_segment",
+        "registration_date"
+      ]
+    },
+    "products.csv": {
+      "data_rows": 1500,
+      "bytes": 91941,
+      "sha256": "d5a6f420cc77ed661cfb029e2db965dcd4f9992e263258fe601c6fa2d900b997",
+      "lf_sha256": "e1fffd2ab4b54127f4463db887a5a9515fffdf41d385145af5ee5ffa1f8ca64e",
+      "header": [
+        "product_id",
+        "product_name",
+        "category",
+        "brand",
+        "list_price",
+        "active_flag"
+      ]
+    },
+    "payments.csv": {
+      "data_rows": 58568,
+      "bytes": 3169796,
+      "sha256": "c474ab8026bbaaf254de6f16ddf1b2ba9d04ba6a389d8b16110d7a5ffdb2ea2b",
+      "lf_sha256": "91d9ae3eb9311cd7785f1d92ff7b2647dcd7375d32055134de9463644415eccf",
+      "header": [
+        "payment_id",
+        "order_id",
+        "payment_date",
+        "payment_method",
+        "payment_amount",
+        "payment_status"
+      ]
+    },
+    "deliveries.csv": {
+      "data_rows": 58081,
+      "bytes": 3734055,
+      "sha256": "e210f00865cb272ae92fc33ee35dab0a493193b1ad0cbd1cc26c6b65bdd67a36",
+      "lf_sha256": "3cddb2acc1aaae20cc6a57273b8b3a1e2d66e4d063faccabd351ddcf8e7ec024",
+      "header": [
+        "delivery_id",
+        "order_id",
+        "dispatch_date",
+        "delivery_date",
+        "delivery_status",
+        "courier_partner"
+      ]
+    }
+  }
+}

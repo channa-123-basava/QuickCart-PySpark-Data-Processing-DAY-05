@@ -1,0 +1,58 @@
+2026-12-25 10:42:23,304 | INFO | STAGE 1/5: Member 1 source profiling and ingestion
+2026-12-25 10:42:57,017 | INFO | Wrote source profile to /results/reports/source_profile.csv
+2026-12-25 10:42:57,018 | INFO | STAGE 2/5: Member 2 data quality and cleansing
+2026-12-25 10:43:22,259 | INFO | orders: input=100250 accepted=99154 rejected=1096
+2026-12-25 10:43:33,545 | INFO | customers: input=15000 accepted=14964 rejected=36
+2026-12-25 10:43:41,827 | INFO | products: input=1500 accepted=1500 rejected=0
+2026-12-25 10:43:58,387 | INFO | payments: input=58568 accepted=58508 rejected=60
+2026-12-25 10:44:16,396 | INFO | deliveries: input=58081 accepted=58036 rejected=45
+2026-12-25 10:44:39,551 | INFO | Wrote orders clean=99154 rejected=1096
+2026-12-25 10:44:47,771 | INFO | Wrote customers clean=14964 rejected=36
+2026-12-25 10:44:52,679 | INFO | Wrote products clean=1500 rejected=0
+2026-12-25 10:45:04,962 | INFO | Wrote payments clean=58508 rejected=60
+2026-12-25 10:45:15,839 | INFO | Wrote deliveries clean=58036 rejected=45
+2026-12-25 10:45:23,220 | INFO | orders input=100250 accepted=99154 rejected=1096
+2026-12-25 10:45:23,222 | INFO | customers input=15000 accepted=14964 rejected=36
+2026-12-25 10:45:23,223 | INFO | products input=1500 accepted=1500 rejected=0
+2026-12-25 10:45:23,224 | INFO | payments input=58568 accepted=58508 rejected=60
+2026-12-25 10:45:23,226 | INFO | deliveries input=58081 accepted=58036 rejected=45
+2026-12-25 10:45:23,227 | INFO | Raw SHA-256 hashes preserved
+2026-12-25 10:45:23,229 | INFO | STAGE 3/5: Member 3 multi-source integration and reconciliation
+2026-12-25 10:45:30,880 | INFO | Integrated 99154 order lines; unmatched customers=235, unmatched products=49
+2026-12-25 10:45:52,269 | INFO | Wrote integrated and exception datasets
+2026-12-25 10:46:05,124 | INFO | Member 3 complete: integrated=99154, unmatched_customers=235, unmatched_products=49
+2026-12-25 10:46:22,205 | INFO | INTEGRATION CONTRACT PASS | 99,154 unique order lines | net sales 4643579119.07
+2026-12-25 10:46:22,206 | INFO | STAGE 4/5: Member 4 business analytics and Spark SQL
+2026-12-25 10:51:38,888 | INFO | ANALYTICS CROSS-VALIDATION PASS: 10 DataFrame/SQL comparisons
+2026-12-25 10:51:38,894 | INFO | STAGE 5/5: Member 5 storage, performance and incremental processing
+2026-12-25 10:53:46,139 | INFO | FULL TEAM PIPELINE COMPLETED SUCCESSFULLY
+2026-12-25 10:53:47,212 | INFO | Closing down clientserver connection
+2026-12-25 10:55:36,645 | INFO | STAGE 1/5: Member 1 source profiling and ingestion
+2026-12-25 10:56:51,499 | INFO | Wrote source profile to /results/reports/source_profile.csv
+2026-12-25 10:56:51,500 | INFO | STAGE 2/5: Member 2 data quality and cleansing
+2026-12-25 10:57:32,378 | INFO | orders: input=100250 accepted=99154 rejected=1096
+2026-12-25 10:57:53,209 | INFO | customers: input=15000 accepted=14964 rejected=36
+2026-12-25 10:58:04,874 | INFO | products: input=1500 accepted=1500 rejected=0
+2026-12-25 10:58:26,080 | INFO | payments: input=58568 accepted=58508 rejected=60
+2026-12-25 10:58:47,637 | INFO | deliveries: input=58081 accepted=58036 rejected=45
+2026-12-25 10:59:06,557 | INFO | Wrote orders clean=99154 rejected=1096
+2026-12-25 10:59:14,583 | INFO | Wrote customers clean=14964 rejected=36
+2026-12-25 10:59:20,147 | INFO | Wrote products clean=1500 rejected=0
+2026-12-25 10:59:35,222 | INFO | Wrote payments clean=58508 rejected=60
+2026-12-25 10:59:51,314 | INFO | Wrote deliveries clean=58036 rejected=45
+2026-12-25 11:00:02,100 | INFO | orders input=100250 accepted=99154 rejected=1096
+2026-12-25 11:00:02,102 | INFO | customers input=15000 accepted=14964 rejected=36
+2026-12-25 11:00:02,104 | INFO | products input=1500 accepted=1500 rejected=0
+2026-12-25 11:00:02,107 | INFO | payments input=58568 accepted=58508 rejected=60
+2026-12-25 11:00:02,108 | INFO | deliveries input=58081 accepted=58036 rejected=45
+2026-12-25 11:00:02,110 | INFO | Raw SHA-256 hashes preserved
+2026-12-25 11:00:02,112 | INFO | STAGE 3/5: Member 3 multi-source integration and reconciliation
+2026-12-25 11:00:14,770 | INFO | Integrated 99154 order lines; unmatched customers=235, unmatched products=49
+2026-12-25 11:00:42,405 | INFO | Wrote integrated and exception datasets
+2026-12-25 11:00:58,501 | INFO | Member 3 complete: integrated=99154, unmatched_customers=235, unmatched_products=49
+2026-12-25 11:01:15,787 | INFO | INTEGRATION CONTRACT PASS | 99,154 unique order lines | net sales 4643579119.07
+2026-12-25 11:01:15,789 | INFO | STAGE 4/5: Member 4 business analytics and Spark SQL
+2026-12-25 11:05:40,540 | INFO | ANALYTICS CROSS-VALIDATION PASS: 10 DataFrame/SQL comparisons
+2026-12-25 11:05:40,551 | INFO | STAGE 5/5: Member 5 storage, performance and incremental processing
+2026-12-25 11:07:11,937 | INFO | FULL TEAM PIPELINE COMPLETED SUCCESSFULLY
+2026-12-25 11:07:12,539 | INFO | Closing down clientserver connection
