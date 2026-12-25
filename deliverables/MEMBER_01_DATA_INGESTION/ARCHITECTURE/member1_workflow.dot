@@ -1,0 +1,13 @@
+digraph QuickCart {
+ graph [rankdir=TB, bgcolor="#f8fafc", fontname="DejaVu Sans", labelloc=t, label="QUICKCART  |  MEMBER 1 — DISTRIBUTED DATA INGESTION\n", fontsize=19, pad=.4, nodesep=.18, ranksep=.35];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#94a3b8", fillcolor="white", margin=".18,.13"];
+ edge [color="#64748b", penwidth=1.5, arrowsize=.7];
+ {rank=same; o [label="Orders\n100,250"]; c [label="Customers\n15,000"]; p [label="Products\n1,500"]; pay [label="Payments\n58,568"]; d [label="Deliveries\n58,081"];}
+ m [label="Verify shared manifest\nCSV headers · row counts · SHA-256", fillcolor="#dbeafe", color="#2563eb"];
+ sp [label="SparkSession (local[2])\nRead five CSVs with explicit raw string schemas", fillcolor="#dbeafe", color="#2563eb"];
+ q [label="Distributed profiling\nCounts · nulls · exact duplicates · business keys\nMalformed dates · invalid numeric values", fillcolor="#e0f2fe", color="#0284c7"];
+ v [label="Baseline cross-check + SHA-256 recheck\n47 / 47 checks passed", fillcolor="#dcfce7", color="#15803d"];
+ out [label="Independent Member 1 reports\n233,399 raw records; no source modification", fillcolor="#dcfce7", color="#15803d"];
+ next [label="Member 2: clean, reject and quarantine", fillcolor="#fef3c7", color="#b45309"];
+ o->m;c->m;p->m;pay->m;d->m;m->sp;sp->q;q->v;v->out;out->next;
+}

@@ -1,0 +1,48 @@
+dataset,check,expected,actual,status
+orders,total_rows,100250,100250,PASS
+orders,total_columns,10,10,PASS
+orders,duplicate_row_count,250,250,PASS
+orders,distinct_key_count,99982,99982,PASS
+orders,column_names,"[""order_id"", ""order_line_id"", ""order_date"", ""customer_id"", ""product_id"", ""quantity"", ""unit_price"", ""discount"", ""channel"", ""city""]","[""order_id"", ""order_line_id"", ""order_date"", ""customer_id"", ""product_id"", ""quantity"", ""unit_price"", ""discount"", ""channel"", ""city""]",PASS
+orders,data_types,"{""channel"": ""string"", ""city"": ""string"", ""customer_id"": ""string"", ""discount"": ""string"", ""order_date"": ""string"", ""order_id"": ""string"", ""order_line_id"": ""string"", ""product_id"": ""string"", ""quantity"": ""string"", ""unit_price"": ""string""}","{""channel"": ""string"", ""city"": ""string"", ""customer_id"": ""string"", ""discount"": ""string"", ""order_date"": ""string"", ""order_id"": ""string"", ""order_line_id"": ""string"", ""product_id"": ""string"", ""quantity"": ""string"", ""unit_price"": ""string""}",PASS
+orders,null_counts,"{""channel"": 0, ""city"": 0, ""customer_id"": 100, ""discount"": 0, ""order_date"": 0, ""order_id"": 15, ""order_line_id"": 19, ""product_id"": 112, ""quantity"": 0, ""unit_price"": 0}","{""channel"": 0, ""city"": 0, ""customer_id"": 100, ""discount"": 0, ""order_date"": 0, ""order_id"": 15, ""order_line_id"": 19, ""product_id"": 112, ""quantity"": 0, ""unit_price"": 0}",PASS
+orders,invalid_numeric_values,"{""invalid_discount"": 55, ""invalid_quantity"": 143, ""invalid_unit_price"": 133}","{""invalid_discount"": 55, ""invalid_quantity"": 143, ""invalid_unit_price"": 133}",PASS
+orders,malformed_date_values,"{""invalid_order_date"": 136}","{""invalid_order_date"": 136}",PASS
+customers,total_rows,15000,15000,PASS
+customers,total_columns,6,6,PASS
+customers,duplicate_row_count,0,0,PASS
+customers,distinct_key_count,15000,15000,PASS
+customers,column_names,"[""customer_id"", ""customer_name"", ""email"", ""city"", ""customer_segment"", ""registration_date""]","[""customer_id"", ""customer_name"", ""email"", ""city"", ""customer_segment"", ""registration_date""]",PASS
+customers,data_types,"{""city"": ""string"", ""customer_id"": ""string"", ""customer_name"": ""string"", ""customer_segment"": ""string"", ""email"": ""string"", ""registration_date"": ""string""}","{""city"": ""string"", ""customer_id"": ""string"", ""customer_name"": ""string"", ""customer_segment"": ""string"", ""email"": ""string"", ""registration_date"": ""string""}",PASS
+customers,null_counts,"{""city"": 0, ""customer_id"": 0, ""customer_name"": 0, ""customer_segment"": 0, ""email"": 0, ""registration_date"": 0}","{""city"": 0, ""customer_id"": 0, ""customer_name"": 0, ""customer_segment"": 0, ""email"": 0, ""registration_date"": 0}",PASS
+customers,invalid_numeric_values,{},{},PASS
+customers,malformed_date_values,"{""invalid_registration_date"": 15}","{""invalid_registration_date"": 15}",PASS
+products,total_rows,1500,1500,PASS
+products,total_columns,6,6,PASS
+products,duplicate_row_count,0,0,PASS
+products,distinct_key_count,1500,1500,PASS
+products,column_names,"[""product_id"", ""product_name"", ""category"", ""brand"", ""list_price"", ""active_flag""]","[""product_id"", ""product_name"", ""category"", ""brand"", ""list_price"", ""active_flag""]",PASS
+products,data_types,"{""active_flag"": ""string"", ""brand"": ""string"", ""category"": ""string"", ""list_price"": ""string"", ""product_id"": ""string"", ""product_name"": ""string""}","{""active_flag"": ""string"", ""brand"": ""string"", ""category"": ""string"", ""list_price"": ""string"", ""product_id"": ""string"", ""product_name"": ""string""}",PASS
+products,null_counts,"{""active_flag"": 0, ""brand"": 0, ""category"": 0, ""list_price"": 0, ""product_id"": 0, ""product_name"": 0}","{""active_flag"": 0, ""brand"": 0, ""category"": 0, ""list_price"": 0, ""product_id"": 0, ""product_name"": 0}",PASS
+products,invalid_numeric_values,"{""invalid_list_price"": 0}","{""invalid_list_price"": 0}",PASS
+products,malformed_date_values,{},{},PASS
+payments,total_rows,58568,58568,PASS
+payments,total_columns,6,6,PASS
+payments,duplicate_row_count,0,0,PASS
+payments,distinct_key_count,58568,58568,PASS
+payments,column_names,"[""payment_id"", ""order_id"", ""payment_date"", ""payment_method"", ""payment_amount"", ""payment_status""]","[""payment_id"", ""order_id"", ""payment_date"", ""payment_method"", ""payment_amount"", ""payment_status""]",PASS
+payments,data_types,"{""order_id"": ""string"", ""payment_amount"": ""string"", ""payment_date"": ""string"", ""payment_id"": ""string"", ""payment_method"": ""string"", ""payment_status"": ""string""}","{""order_id"": ""string"", ""payment_amount"": ""string"", ""payment_date"": ""string"", ""payment_id"": ""string"", ""payment_method"": ""string"", ""payment_status"": ""string""}",PASS
+payments,null_counts,"{""order_id"": 0, ""payment_amount"": 0, ""payment_date"": 0, ""payment_id"": 0, ""payment_method"": 0, ""payment_status"": 0}","{""order_id"": 0, ""payment_amount"": 0, ""payment_date"": 0, ""payment_id"": 0, ""payment_method"": 0, ""payment_status"": 0}",PASS
+payments,invalid_numeric_values,"{""invalid_payment_amount"": 27}","{""invalid_payment_amount"": 27}",PASS
+payments,malformed_date_values,"{""invalid_payment_date"": 33}","{""invalid_payment_date"": 33}",PASS
+deliveries,total_rows,58081,58081,PASS
+deliveries,total_columns,6,6,PASS
+deliveries,duplicate_row_count,0,0,PASS
+deliveries,distinct_key_count,58081,58081,PASS
+deliveries,column_names,"[""delivery_id"", ""order_id"", ""dispatch_date"", ""delivery_date"", ""delivery_status"", ""courier_partner""]","[""delivery_id"", ""order_id"", ""dispatch_date"", ""delivery_date"", ""delivery_status"", ""courier_partner""]",PASS
+deliveries,data_types,"{""courier_partner"": ""string"", ""delivery_date"": ""string"", ""delivery_id"": ""string"", ""delivery_status"": ""string"", ""dispatch_date"": ""string"", ""order_id"": ""string""}","{""courier_partner"": ""string"", ""delivery_date"": ""string"", ""delivery_id"": ""string"", ""delivery_status"": ""string"", ""dispatch_date"": ""string"", ""order_id"": ""string""}",PASS
+deliveries,null_counts,"{""courier_partner"": 0, ""delivery_date"": 0, ""delivery_id"": 0, ""delivery_status"": 0, ""dispatch_date"": 0, ""order_id"": 0}","{""courier_partner"": 0, ""delivery_date"": 0, ""delivery_id"": 0, ""delivery_status"": 0, ""dispatch_date"": 0, ""order_id"": 0}",PASS
+deliveries,invalid_numeric_values,{},{},PASS
+deliveries,malformed_date_values,"{""invalid_delivery_date"": 25, ""invalid_dispatch_date"": 0}","{""invalid_delivery_date"": 25, ""invalid_dispatch_date"": 0}",PASS
+all,raw_sha256_unchanged,true,true,PASS
+all,malformed_csv_row_width,0,0,PASS
