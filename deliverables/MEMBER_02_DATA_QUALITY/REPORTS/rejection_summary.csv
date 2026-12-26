@@ -1,0 +1,6 @@
+accepted_count,dataset_name,duplicate_key_occurrences_after,duplicate_key_occurrences_before,exact_duplicate_rows_after,exact_duplicate_rows_before,final_output_rows,input_count,rejected_count,rejection_counts
+99154,orders,0,268,0,250,99154,100250,1096,"{""discount_exceeds_gross"": 308, ""exact_duplicate_row"": 250, ""invalid_channel"": 64, ""invalid_discount"": 55, ""invalid_order_date"": 136, ""invalid_quantity"": 143, ""invalid_unit_price"": 133, ""null_or_empty_customer_id"": 100, ""null_or_empty_order_id"": 15, ""null_or_empty_order_line_id"": 19, ""null_or_empty_product_id"": 112}"
+14964,customers,0,0,0,0,14964,15000,36,"{""invalid_email"": 21, ""invalid_registration_date"": 15}"
+1500,products,0,0,0,0,1500,1500,0,{}
+58508,payments,0,0,0,0,58508,58568,60,"{""invalid_payment_amount"": 27, ""invalid_payment_date"": 33}"
+58036,deliveries,0,0,0,0,58036,58081,45,"{""delivery_before_dispatch"": 20, ""invalid_delivery_date"": 25}"
