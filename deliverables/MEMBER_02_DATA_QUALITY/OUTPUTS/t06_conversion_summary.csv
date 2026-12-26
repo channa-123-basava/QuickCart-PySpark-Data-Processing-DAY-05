@@ -1,0 +1,11 @@
+dataset_name,column_name,target_type,malformed_before,malformed_after,quarantined_count,status
+orders,quantity,int,19,0,19,PASS
+orders,unit_price,"decimal(18,2)",19,0,19,PASS
+orders,discount,"decimal(18,2)",20,0,20,PASS
+orders,order_date,date,136,0,136,PASS
+customers,registration_date,date,15,0,15,PASS
+products,list_price,"decimal(18,2)",0,0,0,PASS
+payments,payment_amount,"decimal(18,2)",27,0,27,PASS
+payments,payment_date,date,33,0,33,PASS
+deliveries,dispatch_date,date,0,0,0,PASS
+deliveries,delivery_date,date,25,0,25,PASS

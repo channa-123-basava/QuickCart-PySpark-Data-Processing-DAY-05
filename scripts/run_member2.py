@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import csv
 import json
 import logging
 import sys
@@ -15,7 +16,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.cleaning import clean_all, write_cleaning_outputs
 from src.quality import build_advanced_quality_report
-from src.spark_session import create_spark_session
+from src.common import create_spark
 from scripts.profile_data import load_raw_data
 
 
@@ -30,22 +31,23 @@ def _hash_files(raw_dir: Path) -> Dict[str, str]:
 
 
 def _write_single_csv(df: DataFrame, output_path: Path) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_dir = output_path.parent / f".{output_path.name}.tmp"
-    if temp_dir.exists():
-        import shutil
-
-        shutil.rmtree(temp_dir)
-    df.coalesce(1).write.mode("overwrite").option("header", "true").csv(
-        str(temp_dir)
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True
     )
-    part_file = next(temp_dir.glob("part-*.csv"))
-    output_path.unlink(missing_ok=True)
-    part_file.replace(output_path)
-    import shutil
 
-    shutil.rmtree(temp_dir)
+    with output_path.open(
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+        writer = csv.writer(file)
+        writer.writerow(df.columns)
 
+        for row in df.toLocalIterator():
+            writer.writerow(list(row))
+
+    LOGGER.info("Report saved: %s", output_path)
 
 def _rejection_summary(spark, results) -> DataFrame:
     rows = []
@@ -148,7 +150,7 @@ def main() -> None:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
     )
-    spark = create_spark_session(master=args.master)
+    spark = create_spark(master=args.master)
     try:
         run_member2(
             spark,
@@ -164,3 +166,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -164,7 +164,7 @@ def safe_cast(field: str, data_type: str):
 def combine_reasons(
     df: DataFrame, rules: Iterable[Tuple["Column", str]]
 ) -> DataFrame:
-    reason_parts = [F.when(condition, F.lit(reason)) for condition, reason in rules]
+    reason_parts = [F.when(F.coalesce(condition, F.lit(True)), F.lit(reason)) for condition, reason in rules]
     combined = F.concat_ws("; ", F.array_distinct(F.array(*reason_parts)))
     return df.withColumn(
         "rejection_reason",
@@ -282,7 +282,7 @@ def validate_deliveries(df: DataFrame) -> DataFrame:
     dispatch_valid = valid_date("dispatch_date")
     delivery_text = F.trim(F.col("delivery_date"))
     delivery_valid = (
-        (delivery_text == "")
+        empty_or_null("delivery_date")
         | (
             delivery_date.isNotNull()
             & (
@@ -297,13 +297,18 @@ def validate_deliveries(df: DataFrame) -> DataFrame:
         (~dispatch_valid, "invalid_dispatch_date"),
         (~delivery_valid, "invalid_delivery_date"),
         (
+            F.trim(F.col("delivery_status")).eqNullSafe("DELIVERED")
+            & empty_or_null("delivery_date"),
+            "missing_completed_delivery_date",
+        ),
+        (
             ~F.trim(F.col("delivery_status")).isin(*VALID_DELIVERY_STATUSES),
             "invalid_delivery_status",
         ),
         (
             dispatch_valid
             & delivery_valid
-            & (delivery_text != "")
+            & ~empty_or_null("delivery_date")
             & (delivery_date < dispatch_date),
             "delivery_before_dispatch",
         ),
@@ -369,13 +374,13 @@ def build_advanced_quality_report(
         F.trim(F.col("delivery_date")), "yyyy-MM-dd"
     )
     delivery_before_dispatch = deliveries_df.filter(
-        dispatch.isNotNull()
-        & delivery.isNotNull()
+        valid_date("dispatch_date")
+        & valid_date("delivery_date")
         & (delivery < dispatch)
     )
     delivery_before_dispatch_issues = delivery_before_dispatch.select(
         F.lit("A6_DELIVERY_BEFORE_DISPATCH").alias("rule_id"),
-        F.col("delivery_id").alias("record_key"),
+        F.coalesce(F.col("delivery_id"), F.lit("<missing>" )).alias("record_key"),
         F.lit("ERROR").alias("severity"),
         F.lit("delivery_date earlier than dispatch_date").alias("reason"),
         F.lit("deliveries").alias("dataset_name"),
@@ -385,15 +390,17 @@ def build_advanced_quality_report(
         delivery_before_dispatch_issues.count()
     )
 
-    quantity = safe_cast("quantity", "decimal(18,2)")
+    quantity = safe_cast("quantity", "int")
     unit_price = safe_cast("unit_price", "decimal(18,2)")
     gross = quantity * unit_price
     high_transactions = orders_df.filter(
-        gross > F.lit(high_transaction_threshold)
+        (quantity > 0) & (unit_price > 0)
+        & F.trim(F.col("quantity")).rlike("^[0-9]+$")
+        & (gross > F.lit(high_transaction_threshold))
     )
     high_transaction_issues = high_transactions.select(
         F.lit("A6_HIGH_TRANSACTION_VALUE").alias("rule_id"),
-        F.col("order_line_id").alias("record_key"),
+        F.coalesce(F.col("order_line_id"), F.lit("<missing>" )).alias("record_key"),
         F.lit("WARNING").alias("severity"),
         F.lit(
             f"gross_amount exceeds configured threshold "
